@@ -102,9 +102,13 @@ songs from different albums. These are the real records, from YouTube Music's
 pictures of verified songs. Until the Pi has checked a playlist, its name is
 drawn on a gradient instead. Apple's own artwork is never shown.
 
+![Home: Top charts, The Top Songs of 2026 and Updated Playlists from Apple Music, each cover a 2×2 mosaic of the albums inside]({static}/images/youtube-has-the-music-apple-has-the-taste-a-raspberry-pi-now-has-both/home-mosaics.png)
+
 The look otherwise is dark and green, because I asked for Spotify's colours.
 The genre buttons are from TommyTube, my own jukebox for my AI radio, because
 I like those better than anything Spotify has.
+
+![Search: Sing as a wide pink tile, then Pop, Rock & metal, Hip-hop & R&B, Electronic and the other families as gradient tiles, every genre as a coloured chip below]({static}/images/youtube-has-the-music-apple-has-the-taste-a-raspberry-pi-now-has-both/browse-genres.png)
 
 ## From Sigrid Moldestad to Uzbekistan
 
@@ -156,11 +160,17 @@ Suggestions while typing come from the same index, with pictures. Typing
 was the number of *his* songs the Pi happened to have verified, not his
 discography.
 
-DET resultatet var så merkelig at jeg bare MÅTTE velge det.
+"Hmm. DET var VELDIG rart!" I thought (yes, I still THINK in Norwegian); And quite a few interesting discoveries has been preceded by that exact phrase?
 
-It says "Artist" now. His "Popular" list also expands from 5 to 20, 50, all
-80, with one version of each song. The studio recording beats the live one,
-even when the live one is more popular.
+It says "Artist" now:
+
+![Typing "chris": Chris Holsten and Chris Stapleton as artists, the Christmas genre, three playlists and an album, then YouTube's own suggestions]({static}/images/youtube-has-the-music-apple-has-the-taste-a-raspberry-pi-now-has-both/suggest-chris.png)
+
+His "Popular" list also expands from 5 to 20, 50, all 80, with one version of
+each song. The studio recording beats the live one, even when the live one is
+more popular.
+
+![The player on "Chris Stapleton: popular": You Should Probably Leave, with add-to-playlist, dislike and like next to the title]({static}/images/youtube-has-the-music-apple-has-the-taste-a-raspberry-pi-now-has-both/player-stapleton.png)
 
 ## The part where the harness turned off my music
 
@@ -207,9 +217,15 @@ automatically. Several devices can play different things at the same time.
 - **There is no login.** It lives on my tailnet and home network and nowhere
   else, and it should stay that way.
 - **The full crawl is slow on purpose.** The nightly crawl found 2,311 Apple
-  playlists across about 50 genres. The background walk does at most one
-  YouTube search per second to stay well under the bot checks, so verifying
-  all of them takes roughly a day and a half.
+  playlists across about 50 genres. My home address is shared with the
+  household's ordinary YouTube, and a bot wall would land on everyone's. So the
+  background does at most one YouTube search per second *and* at most 1,000 a
+  day, and the first sign of a wall stops it for 24 hours. Apple's playlists
+  overlap less than I hoped: over the first 228, each new playlist still needed
+  about 57 new lookups. That makes roughly 115,000 for the rest, so verifying
+  all of them will take three to four months. Spreading the crawl over my
+  other computers wouldn't help: at home they all leave through the same
+  address. The playlists I actually open jump the queue, so I don't notice.
 - **The search index is rebuilt on the main thread.** With 21,766 entries
   that takes 1.9 s on the Pi, and everything waits while it happens. At the
   end of the crawl it will be far worse, so it's moving to a Web Worker next.
